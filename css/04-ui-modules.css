@@ -2768,13 +2768,12 @@ select option {
   min-height: 0;
   height: 0;
   max-height: none;
-  padding-bottom: max(8px, env(safe-area-inset-bottom));
+  padding-bottom: max(4px, env(safe-area-inset-bottom));
   overflow-x: hidden;
   overflow-y: auto !important;
   overscroll-behavior: contain;
   touch-action: pan-y;
-  scroll-padding-block: 8px;
-  scrollbar-gutter: stable;
+  scroll-padding-block: 4px;
 }
 
 @media (max-height: 560px) {
@@ -2840,28 +2839,80 @@ select option {
   width: 100%;
   box-sizing: border-box;
   padding: 2px 0 2px;
+  border-radius: 0 0 11px 11px;
   overflow-y: auto;
   overflow-x: hidden;
   overscroll-behavior: contain;
   max-height: 72vh;
-  scrollbar-width: thin;
-  scrollbar-color: var(--gold) var(--off-black);
+}
+
+/* Keep scrollbar-width/scrollbar-color strictly Firefox-only so macOS WKWebView
+   and Blink always honor the sleek custom ::-webkit-scrollbar styling below. */
+@supports (-moz-appearance: none) {
+  .effect-params-dialog .dialog-content,
+  .audition-params-dialog .dialog-content,
+  .audition-dialog-content,
+  .pad-dialog-scroll-content {
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold) var(--off-black);
+  }
 }
 
 .effect-params-dialog .dialog-content::-webkit-scrollbar,
-.audition-params-dialog .dialog-content::-webkit-scrollbar {
+.audition-params-dialog .dialog-content::-webkit-scrollbar,
+.audition-dialog-content::-webkit-scrollbar,
+.pad-dialog-scroll-content::-webkit-scrollbar {
   width: 6px;
 }
 
 .effect-params-dialog .dialog-content::-webkit-scrollbar-track,
-.audition-params-dialog .dialog-content::-webkit-scrollbar-track {
+.audition-params-dialog .dialog-content::-webkit-scrollbar-track,
+.audition-dialog-content::-webkit-scrollbar-track,
+.pad-dialog-scroll-content::-webkit-scrollbar-track {
   background: var(--off-black);
+  border-radius: 0 0 11px 0;
 }
 
 .effect-params-dialog .dialog-content::-webkit-scrollbar-thumb,
-.audition-params-dialog .dialog-content::-webkit-scrollbar-thumb {
+.audition-params-dialog .dialog-content::-webkit-scrollbar-thumb,
+.audition-dialog-content::-webkit-scrollbar-thumb,
+.pad-dialog-scroll-content::-webkit-scrollbar-thumb {
   background: var(--gold);
   border-radius: 3px;
+  border: 1px solid var(--off-black);
+  min-height: 28px;
+}
+
+.effect-params-dialog .dialog-content::-webkit-scrollbar-thumb:hover,
+.audition-params-dialog .dialog-content::-webkit-scrollbar-thumb:hover,
+.audition-dialog-content::-webkit-scrollbar-thumb:hover,
+.pad-dialog-scroll-content::-webkit-scrollbar-thumb:hover {
+  background: var(--green);
+  border-color: var(--gold);
+}
+
+.effect-params-dialog .dialog-content::-webkit-scrollbar-thumb:active,
+.audition-params-dialog .dialog-content::-webkit-scrollbar-thumb:active,
+.audition-dialog-content::-webkit-scrollbar-thumb:active,
+.pad-dialog-scroll-content::-webkit-scrollbar-thumb:active {
+  background: var(--gold);
+  border-color: var(--green);
+}
+
+.effect-params-dialog .dialog-content::-webkit-scrollbar-button,
+.audition-params-dialog .dialog-content::-webkit-scrollbar-button,
+.audition-dialog-content::-webkit-scrollbar-button,
+.pad-dialog-scroll-content::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.effect-params-dialog .dialog-content::-webkit-scrollbar-corner,
+.audition-params-dialog .dialog-content::-webkit-scrollbar-corner,
+.audition-dialog-content::-webkit-scrollbar-corner,
+.pad-dialog-scroll-content::-webkit-scrollbar-corner {
+  background: var(--off-black);
 }
 
 /* .effect-params-grid is the INNER grid - this is the ONLY grid container */
@@ -5332,8 +5383,8 @@ select option {
   background-color: currentColor !important;
   vertical-align: middle;
   color: var(--gold) !important;
-  -webkit-mask-image: url("../icons/scissors.svg?v=13.9.509-0ebf95be3a2b") !important;
-  mask-image: url("../icons/scissors.svg?v=13.9.509-0ebf95be3a2b") !important;
+  -webkit-mask-image: url("../icons/scissors.svg?v=13.9.509-3c628f7733ed") !important;
+  mask-image: url("../icons/scissors.svg?v=13.9.509-3c628f7733ed") !important;
   -webkit-mask-position: center !important;
   mask-position: center !important;
   -webkit-mask-repeat: no-repeat !important;
@@ -7412,8 +7463,6 @@ dialog.input-prompt-dialog {
   overflow-y: auto;
   overflow-x: hidden;
   padding: 12px;
-  scrollbar-color: var(--gold) var(--off-black);
-  scrollbar-width: thin;
 }
 
 .pad-dialog-bottom-actions {
@@ -8101,8 +8150,16 @@ body.pure-screen-mirror-mode #audio-unlock-overlay {
   background: rgba(6, 8, 12, 0.9);
   touch-action: none;
   user-select: none;
-  cursor: crosshair;
+  cursor: default;
   outline: none;
+}
+
+.theremin-pad-frame.is-engaged:not(.is-wrong-device) {
+  cursor: crosshair;
+}
+
+.theremin-pad-frame.is-wrong-device {
+  cursor: default !important;
 }
 
 .theremin-pad-frame.is-engaged,
