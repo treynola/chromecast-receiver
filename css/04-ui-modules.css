@@ -142,9 +142,13 @@
   justify-content: center !important;
   gap: 4px !important;
   position: relative !important;
-  cursor: ew-resize;
+  cursor: default;
   user-select: none;
   touch-action: none;
+}
+
+.waveform-canvas-container.is-scrubber-dragging {
+  cursor: grabbing;
 }
 
 .waveform-canvas {
@@ -449,6 +453,12 @@ input[type="range"]::-webkit-slider-thumb {
   background: var(--gold);
   border-radius: 50%;
   border: 2px solid var(--dark-gray);
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+input[type="range"].is-slider-selected::-webkit-slider-thumb {
+  background: var(--green);
+  border-color: var(--dark-gray);
   box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
 }
 
@@ -1302,9 +1312,9 @@ select option {
   min-width: 0; /* Prevent grid overflow */
   margin-bottom: 0;
   background: #2a2a2a;
-  border: 1px solid var(--green);
+  border: 1px solid var(--off-black);
   border-radius: 4px;
-  padding: 2px 3px;
+  padding: 5px 3px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1514,8 +1524,8 @@ select option {
   align-items: stretch !important;
   gap: 2px !important;
   min-height: 0 !important;
-  padding: 2px 6px !important;
-  border: 1px solid var(--green);
+  padding: 5px 6px !important;
+  border: 1px solid var(--off-black);
   border-radius: 6px;
   background: linear-gradient(145deg, #242720, #191b18);
   scroll-margin-block: 4px;
@@ -1804,7 +1814,7 @@ select option {
 }
 
 .fx-chain-container {
-  margin-top: 2px;
+  margin-top: 0;
   padding-top: 2px;
   border-top: 1px solid var(--mid-gray);
 }
@@ -1816,10 +1826,10 @@ select option {
   text-align: center;
   width: 100%;
   font-size: 19px;
-  line-height: 24px;
-  padding: 5px 0 0;
+  line-height: 20px;
+  padding: 0;
   box-sizing: border-box;
-  margin-bottom: 8px;
+  margin-bottom: 2px;
 }
 
 .fx-chain-controls {
@@ -1827,7 +1837,7 @@ select option {
   align-items: center;
   justify-content: space-between;
   gap: 4px;
-  margin-top: 5px;
+  margin-top: 2px;
   width: 100%;
 }
 
@@ -1866,6 +1876,12 @@ select option {
   border: 1px solid var(--gold);
 }
 
+.fx-chain-slot-label:hover {
+  background-color: var(--gold);
+  color: var(--green);
+  border-color: var(--green);
+}
+
 .fx-chain-slot input[type="checkbox"]:checked + .fx-chain-slot-label {
   background-color: var(--gold);
   color: var(--green);
@@ -1902,7 +1918,8 @@ select option {
   height: 16px !important;
   line-height: 16px !important;
   font-family: "Courier New", Courier, monospace;
-  font-weight: 720;
+  font-weight: 900 !important;
+  -webkit-text-stroke: 0.6px currentColor;
   display: inline-flex;
   cursor: pointer;
   z-index: 2;
@@ -1919,8 +1936,10 @@ select option {
   pointer-events: none;
 }
 
-.fx-chain-arrow:hover {
-  filter: brightness(1.2);
+.fx-chain-arrow:hover:not(:disabled) {
+  background-color: var(--gold);
+  color: var(--green);
+  border-color: var(--green);
 }
 
 .vertical-tab-arrow {
@@ -1938,7 +1957,8 @@ select option {
 /* Ensure the rotated glyph does not inherit oversized legacy tab styling. */
 .vertical-tab-arrow-glyph {
   font-size: inherit;
-  font-weight: inherit;
+  font-weight: 900 !important;
+  -webkit-text-stroke: 0.6px currentColor;
   line-height: inherit;
 }
 
@@ -2874,13 +2894,13 @@ select option {
   -moz-appearance: none;
   appearance: none;
   width: 100%;
-  height: 3px;
+  height: 10px;
   margin: 0;
   cursor: pointer;
-  background: var(--mid-gray);
+  background: transparent;
   border-radius: 3px;
   outline: none;
-  accent-color: var(--gold);
+  accent-color: var(--green);
 }
 
 .effect-params-dialog .effect-param-slider::-webkit-slider-runnable-track,
@@ -2902,6 +2922,13 @@ select option {
   box-shadow: 0 0 3px rgba(0, 0, 0, 0.5);
 }
 
+.effect-params-dialog .effect-param-slider.is-slider-selected::-webkit-slider-thumb,
+.audition-params-dialog .effect-param-slider.is-slider-selected::-webkit-slider-thumb {
+  background: var(--green);
+  border-color: var(--dark-gray);
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.5);
+}
+
 .effect-params-dialog .effect-param-slider::-moz-range-track,
 .audition-params-dialog .effect-param-slider::-moz-range-track {
   height: 3px;
@@ -2919,18 +2946,25 @@ select option {
   box-shadow: 0 0 3px rgba(0, 0, 0, 0.5);
 }
 
+.effect-params-dialog .effect-param-slider.is-slider-selected::-moz-range-thumb,
+.audition-params-dialog .effect-param-slider.is-slider-selected::-moz-range-thumb {
+  background: var(--green);
+  border-color: var(--dark-gray);
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.5);
+}
+
 .effect-params-dialog .effect-param-slider:focus,
 .effect-params-dialog .effect-param-slider:focus-visible,
 .audition-params-dialog .effect-param-slider:focus,
 .audition-params-dialog .effect-param-slider:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 1px var(--gold);
+  box-shadow: none;
   scroll-margin-block: 12px;
 }
 
-.effect-params-dialog[data-keyboard-mode="navigation"] .effect-param-slider:focus-visible,
-.audition-params-dialog[data-keyboard-mode="navigation"] .effect-param-slider:focus-visible {
-  box-shadow: 0 0 0 1px var(--gold), 0 0 0 2px rgba(255, 196, 0, 0.28);
+.effect-params-dialog[data-keyboard-mode="navigation"] .effect-param-slider:not(.is-slider-selected):focus-visible,
+.audition-params-dialog[data-keyboard-mode="navigation"] .effect-param-slider:not(.is-slider-selected):focus-visible {
+  box-shadow: 0 0 0 1px var(--green);
 }
 
 .effect-params-dialog .dialog-header,
@@ -3254,6 +3288,28 @@ select option {
   border-color: #662222;
   color: #884444;
   cursor: not-allowed;
+}
+
+@keyframes track-bpm-resense-pulse {
+  0%, 100% {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(250, 215, 142, 0.14);
+    box-shadow: 0 0 4px rgba(250, 215, 142, 0.25);
+  }
+  50% {
+    border-color: #ffe7a8;
+    color: #fff3cf;
+    background: rgba(250, 215, 142, 0.28);
+    box-shadow: 0 0 8px rgba(250, 215, 142, 0.55);
+  }
+}
+
+.track-bpm-resense-btn.is-analyzing {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(250, 215, 142, 0.16);
+  animation: track-bpm-resense-pulse 1.1s ease-in-out infinite;
 }
 
 .track-bpm-module.is-master {
@@ -4904,6 +4960,7 @@ select option {
 /* Sample Station Title Styling - Match Track 1 Title (.track-header standard) */
 .sample-center-container .center-header {
   font-size: 19px;
+  margin-top: 0;
   margin-bottom: 2px !important;
   display: flex;
   align-items: center;
@@ -5275,8 +5332,8 @@ select option {
   background-color: currentColor !important;
   vertical-align: middle;
   color: var(--gold) !important;
-  -webkit-mask-image: url("../icons/scissors.svg?v=13.9.509-9d02fdafb32b") !important;
-  mask-image: url("../icons/scissors.svg?v=13.9.509-9d02fdafb32b") !important;
+  -webkit-mask-image: url("../icons/scissors.svg?v=13.9.509-0ebf95be3a2b") !important;
+  mask-image: url("../icons/scissors.svg?v=13.9.509-0ebf95be3a2b") !important;
   -webkit-mask-position: center !important;
   mask-position: center !important;
   -webkit-mask-repeat: no-repeat !important;
@@ -5432,9 +5489,26 @@ select option {
   pointer-events: auto;
 }
 
+.play-marker:hover {
+  background-color: #ff3b3b !important;
+  box-shadow: 0 0 6px rgba(255, 40, 40, 0.95), 0 0 2px rgba(255, 255, 255, 0.85);
+}
+
+.play-marker.is-selected,
+.waveform-canvas-container.is-scrubber-selected .play-marker {
+  background-color: #ff4d4d !important;
+  box-shadow: 0 0 10px rgba(255, 0, 0, 1), 0 0 4px #ffffff !important;
+}
+
 .play-marker.is-dragging {
   box-shadow: 0 0 8px rgba(255, 0, 0, 1), 0 0 2px #ffffff;
   cursor: grabbing;
+}
+
+.play-marker.is-selected::before,
+.waveform-canvas-container.is-scrubber-selected .play-marker::before {
+  background-color: #ff6666 !important;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 3px rgba(255, 0, 0, 1));
 }
 
 .waveform-canvas-container:focus {
@@ -5444,6 +5518,12 @@ select option {
 .waveform-canvas-container:focus-visible {
   outline: 1px solid rgba(255, 60, 60, 0.75);
   outline-offset: 1px;
+}
+
+.waveform-canvas-container.is-scrubber-edit-mode {
+  outline: 1.5px solid rgba(255, 60, 60, 0.95) !important;
+  outline-offset: 1px;
+  box-shadow: 0 0 8px rgba(255, 0, 0, 0.45), inset 0 0 6px rgba(255, 0, 0, 0.22);
 }
 
 .waveform-canvas-container:focus .play-marker,
@@ -6200,6 +6280,11 @@ body.receiver-mode .unlock-button:focus {
   box-shadow: 0 0 4px rgba(0,0,0,0.5) !important;
   cursor: pointer !important;
 }
+.pa-mic-adjustment .pa-mic-slider.is-slider-selected::-webkit-slider-thumb {
+  background: var(--green) !important;
+  border-color: var(--dark-gray, #111) !important;
+  box-shadow: 0 0 4px rgba(0,0,0,0.5) !important;
+}
 .pa-mic-adjustment .pa-mic-slider::-moz-range-track {
   height: 5px !important;
   background: var(--mid-gray, #555) !important;
@@ -6868,7 +6953,7 @@ dialog.input-prompt-dialog {
 /* --- VERTICAL SLOT TABS SIDEBAR --- */
 .vertical-slot-tabs {
   position: absolute;
-  top: 0;
+  top: 12px;
   left: calc(100% + 4px);
   right: auto;
   width: 24px;
@@ -6900,6 +6985,7 @@ dialog.input-prompt-dialog {
   padding: 0 !important;
   box-sizing: border-box;
   border-radius: 3px;
+  font-weight: 900 !important;
 }
 
 .audition-panel {
@@ -6922,6 +7008,8 @@ dialog.input-prompt-dialog {
 
 /* Custom interactive hover adjustments for vertical sidebar labels */
 .vertical-slot-tabs .fx-chain-slot-label:hover {
+  background-color: var(--gold) !important;
+  color: var(--green) !important;
   border-color: var(--green) !important;
   transform: translateX(3px);
   transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, color 0.15s ease-in-out, box-shadow 0.15s ease-in-out, transform 0.15s ease-in-out, opacity 0.15s ease-in-out;
@@ -6966,6 +7054,20 @@ dialog.input-prompt-dialog {
   color: var(--gold) !important;
   border: 1px solid var(--gold) !important;
   box-shadow: 0 0 6px var(--red);
+}
+
+.fx-chain-slot-label:hover,
+.fx-chain-slot input[type="checkbox"]:checked + .fx-chain-slot-label:hover,
+.fx-chain-slot-label.selected:hover,
+.fx-chain-slot input[type="checkbox"]:checked + .fx-chain-slot-label.selected:hover,
+.vertical-slot-tabs .fx-chain-slot-label:hover,
+.vertical-slot-tabs .fx-chain-slot input[type="checkbox"]:checked + .fx-chain-slot-label:hover,
+.vertical-slot-tabs .fx-chain-slot-label.selected:hover,
+.vertical-slot-tabs .fx-chain-slot input[type="checkbox"]:checked + .fx-chain-slot-label.selected:hover,
+.fx-chain-arrow:hover:not(:disabled) {
+  background-color: var(--gold) !important;
+  color: var(--green) !important;
+  border: 1px solid var(--green) !important;
 }
 
 /* --- Effect Dialog Action Buttons --- */
@@ -7896,43 +7998,12 @@ body.pure-screen-mirror-mode #audio-unlock-overlay {
   pointer-events: none !important;
 }
 
-/* Theremin Dual-Surface 16:9 Stacked Panels (inside existing effect dialog body) */
-.effect-params-dialog.has-theremin-parameters,
-.audition-params-dialog.has-theremin-parameters {
-  height: min(86vh, calc(100vh - 20px));
-  height: min(86dvh, calc(100dvh - 20px));
-  max-height: min(86vh, calc(100dvh - 20px));
-  min-height: 0;
-  overflow: hidden;
-}
-
-.effect-params-dialog.has-theremin-parameters > .dialog-header,
-.audition-params-dialog.has-theremin-parameters > .dialog-header {
-  flex: 0 0 auto;
-}
-
-.effect-params-dialog.has-theremin-parameters > .dialog-content,
-.audition-params-dialog.has-theremin-parameters > .dialog-content {
-  flex: 1 1 0px;
-  min-height: 0;
-  height: 0;
-  max-height: none;
-  overflow-y: auto !important;
-  overflow-x: hidden;
-  overscroll-behavior: contain;
-  padding-top: 2px;
-  padding-bottom: max(16px, env(safe-area-inset-bottom));
-}
-
+/* Theremin Dual-Surface 16:9 Stacked Panels (inherits universal effect dialog & default .dialog-content scroll) */
 .theremin-mount-host {
   grid-column: 1 / -1;
   width: 100%;
   margin-top: 2px;
   box-sizing: border-box;
-}
-
-.has-theremin-parameters .effect-params-grid {
-  padding-bottom: 8px !important;
 }
 
 .has-theremin-parameters .effect-control-group {
@@ -7946,7 +8017,7 @@ body.pure-screen-mirror-mode #audio-unlock-overlay {
 .theremin-surfaces-stack {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
   width: 100%;
   box-sizing: border-box;
   color: var(--gold, #fad78e);
@@ -7956,8 +8027,8 @@ body.pure-screen-mirror-mode #audio-unlock-overlay {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 3px 4px;
-  border-radius: 6px;
+  padding: 2px 3px;
+  border-radius: 5px;
   background: var(--surface-1, rgba(16, 18, 24, 0.92));
   border: 1px solid var(--green);
   transition: opacity 180ms ease, border-color 180ms ease;
@@ -7970,6 +8041,16 @@ body.pure-screen-mirror-mode #audio-unlock-overlay {
 
 .theremin-panel--mouse.is-dimmed {
   opacity: 0.36;
+}
+
+.theremin-panel[hidden],
+.theremin-status-pill[hidden],
+.theremin-cfg-toggle[hidden] {
+  display: none !important;
+}
+
+.theremin-pad-frame.is-external-mouse-only {
+  cursor: default;
 }
 
 .theremin-panel-header {
@@ -8008,9 +8089,12 @@ body.pure-screen-mirror-mode #audio-unlock-overlay {
 
 .theremin-pad-frame {
   position: relative;
+  box-sizing: border-box;
   width: 100%;
-  max-height: 165px;
+  height: auto;
   aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 0;
   margin: 0 auto;
   border-radius: 5px;
   overflow: hidden;
@@ -8018,6 +8102,17 @@ body.pure-screen-mirror-mode #audio-unlock-overlay {
   touch-action: none;
   user-select: none;
   cursor: crosshair;
+  outline: none;
+}
+
+.theremin-pad-frame.is-engaged,
+.theremin-pad-frame:focus-visible {
+  box-shadow: 0 0 0 1.5px var(--mint, #63e6be);
+}
+
+.theremin-pad-frame[data-pad="mouse"].is-engaged,
+.theremin-pad-frame[data-pad="mouse"]:focus-visible {
+  box-shadow: 0 0 0 1.5px #74c0fc;
 }
 
 .theremin-pad-canvas {
@@ -8026,16 +8121,26 @@ body.pure-screen-mirror-mode #audio-unlock-overlay {
   height: 100%;
 }
 
+.theremin-pad-telemetry {
+  width: 100%;
+  box-sizing: border-box;
+  padding-top: 2px;
+}
+
 .theremin-hud-badges,
 .theremin-mouse-buttons-bar {
-  position: absolute;
-  left: 6px;
-  right: 6px;
-  bottom: 6px;
+  position: static;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 4px;
-  pointer-events: none;
+}
+
+.theremin-coords-badge {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  border-color: rgba(99, 230, 190, 0.55);
+  color: var(--mint, #63e6be);
 }
 
 .theremin-badge,
@@ -8206,4 +8311,12 @@ body.pure-screen-mirror-mode #audio-unlock-overlay {
   border-color: var(--mint, #63e6be);
   background: rgba(99, 230, 190, 0.18);
   color: var(--mint, #63e6be);
+}
+
+body.theremin-trackpad-active .tracks-container,
+body.theremin-trackpad-active .track-column,
+body.theremin-trackpad-active .master-section,
+body.theremin-trackpad-active .bottom-dock {
+  pointer-events: none !important;
+  user-select: none !important;
 }

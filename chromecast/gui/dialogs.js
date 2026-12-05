@@ -543,6 +543,34 @@
                     baseBadge.title = bpmSetting.baseBpmText;
                     baseBadge.setAttribute("aria-label", bpmSetting.baseBpmText);
                   }
+                  const counterInput = bpmModuleEl.querySelector(".pad-bpm-counter");
+                  const isFocused = typeof document !== "undefined" && document.activeElement === counterInput;
+                  const isPending = counterInput?.dataset?.castInteractionState === "pending";
+                  if (counterInput && !isFocused && !isPending) {
+                    const counterCtrl = (dialog.controls || []).find(
+                      (c, idx) => Number(c.controlIndex ?? idx) === Number(bpmSetting.counterControlIndex),
+                    );
+                    if (counterCtrl) {
+                      const nextVal = counterCtrl.value === null || counterCtrl.value === undefined
+                        ? ""
+                        : String(counterCtrl.value);
+                      if (counterInput.value !== nextVal) counterInput.value = nextVal;
+                      const nextPlaceholder = String(counterCtrl.placeholder || "").slice(0, 256);
+                      if (counterInput.placeholder !== nextPlaceholder) {
+                        counterInput.placeholder = nextPlaceholder;
+                      }
+                      if (counterCtrl.title !== undefined) {
+                        counterInput.title = String(counterCtrl.title || "").slice(0, 256);
+                      }
+                    } else if (bpmSetting.effectiveBpm !== undefined || bpmSetting.baseBpm !== undefined) {
+                      const fallbackBpm = Number(bpmSetting.effectiveBpm ?? bpmSetting.baseBpm);
+                      if (Number.isFinite(fallbackBpm) && fallbackBpm > 0) {
+                        const formatted = fallbackBpm.toFixed(1);
+                        if (counterInput.value !== formatted) counterInput.value = formatted;
+                        counterInput.placeholder = "";
+                      }
+                    }
+                  }
                   (bpmSetting.syncButtons || []).forEach((sBtn) => {
                     if (typeof sBtn?.track === "string" && /^[A-Za-z0-9_-]{1,32}$/.test(sBtn.track)) {
                       const btn = bpmModuleEl.querySelector(`.pad-bpm-sync-btn[data-track="${sBtn.track}"]`);
@@ -591,11 +619,15 @@
               );
               if (!value) return;
               const pending = value.dataset.castInteractionState === "pending";
-              if (!pending) {
+              const isFocused = typeof document !== "undefined" && document.activeElement === value;
+              if (!pending && !isFocused) {
                 if (control.type === "checkbox") value.checked = Boolean(control.checked);
                 else value.value = control.value === null || control.value === undefined
                   ? ""
                   : String(control.value);
+                if ("placeholder" in value) {
+                  value.placeholder = String(control.placeholder || "").slice(0, 256);
+                }
               }
               value.className = normalizeMirroredDialogClassName(control.className);
               value.disabled = Boolean(control.disabled);
@@ -1400,6 +1432,7 @@
                   }
                   appendActionByIndex(counterContainer, item.halfActionIndex);
                   appendActionByIndex(counterContainer, item.doubleActionIndex);
+                  appendActionByIndex(counterContainer, item.resenseActionIndex);
                   line1.append(title, baseBadge, counterContainer);
 
                   const line2 = document.createElement("div");

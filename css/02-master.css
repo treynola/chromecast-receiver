@@ -11,7 +11,7 @@
   gap: 4px;
   border: 1px solid var(--green);
   border-radius: 8px;
-  padding: 4px;
+  padding: 0 4px 4px;
   background-color: var(--dark-gray);
   overflow: hidden;
   position: relative;
@@ -108,7 +108,7 @@
   flex-direction: row !important;
   gap: 3px !important;
   width: 98% !important;
-  margin: 6px auto !important;
+  margin: 2px auto 0 !important;
   position: relative !important;
   z-index: 10 !important;
   padding: 0 2px !important;

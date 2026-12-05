@@ -10400,7 +10400,7 @@ if (RECEIVER_BRANCH?.gui && (
                   t.trackId, t.fileName, t.isPlaying, t.isPaused, t.isRecording,
                   t.buttons?.record, t.buttons?.stop, t.buttons?.play, t.buttons?.reverse,
                   t.effectSelection, s.effectOptionsCatalogSignature, t.effectiveBpm ?? t.bpm, t.baseBpm,
-                  t.bpmDetectionStatus, t.isMaster, t.isFollower, t.syncAll, t.syncButtons, t.syncWith, t.playlist,
+                  t.bpmDetectionStatus, t.keyLock, t.pitchRange, t.isMaster, t.isFollower, t.syncAll, t.syncButtons, t.syncWith, t.playlist,
                 ]);
                 if (valCache[trackMetadataKey] !== trackMetadataSignature) {
                   valCache[trackMetadataKey] = trackMetadataSignature;
@@ -10439,6 +10439,12 @@ if (RECEIVER_BRANCH?.gui && (
                 );
                 const bpmStatus = ["analyzing", "waiting", "unknown", "detected", "idle"]
                   .includes(t.bpmDetectionStatus) ? t.bpmDetectionStatus : null;
+                const resenseBtn = getEl(`t-bpm-resense-${i}`);
+                if (resenseBtn) {
+                  const isAnalyzing = bpmStatus === "analyzing";
+                  resenseBtn.classList?.toggle?.("is-analyzing", isAnalyzing);
+                  resenseBtn.setAttribute?.("aria-busy", isAnalyzing ? "true" : "false");
+                }
                 const bpmStatusLabel = bpmStatus === "analyzing"
                   ? "Measuring BPM…"
                   : bpmStatus === "waiting"
@@ -10457,16 +10463,57 @@ if (RECEIVER_BRANCH?.gui && (
                 const bpmVal = bpmNumber === null ? null : bpmNumber.toFixed(1);
                 const counterInput = getEl(`t-bpm-counter-${i}`);
                 if (counterInput) {
-                  if (bpmPending) {
-                    counterInput.value = "";
-                    counterInput.placeholder = bpmStatus === "analyzing" ? "…" : "—";
-                    counterInput.title = bpmStatusLabel;
-                  } else if (bpmVal !== null) {
-                    if (counterInput.value !== bpmVal) counterInput.value = bpmVal;
-                    counterInput.placeholder = "";
-                    counterInput.title = `Current track tempo: ${bpmVal} BPM`;
-                  } else if (bpmStatusLabel) {
-                    counterInput.title = bpmStatusLabel;
+                  const isEditingCounter =
+                    typeof document !== "undefined" && document.activeElement === counterInput;
+                  if (!isEditingCounter) {
+                    if (bpmPending) {
+                      counterInput.value = "";
+                      counterInput.placeholder = bpmStatus === "analyzing" ? "…" : "—";
+                      counterInput.title = bpmStatusLabel;
+                    } else if (bpmVal !== null) {
+                      if (counterInput.value !== bpmVal) counterInput.value = bpmVal;
+                      counterInput.placeholder = "";
+                      counterInput.title = `Current track tempo: ${bpmVal} BPM`;
+                    } else if (bpmStatusLabel) {
+                      counterInput.title = bpmStatusLabel;
+                    }
+                  }
+                }
+                const keyLockBtn = getEl(`t-key-lock-${i}`);
+                if (keyLockBtn && t.keyLock !== undefined) {
+                  const isKeyLocked = Boolean(t.keyLock);
+                  keyLockBtn.classList.toggle("is-active", isKeyLocked);
+                  keyLockBtn.setAttribute("aria-pressed", isKeyLocked ? "true" : "false");
+                }
+                const pitchRangeTable = {
+                  "8": { key: "±8%", label: "±8%", min: -8, max: 8, step: 0.05 },
+                  "±8%": { key: "±8%", label: "±8%", min: -8, max: 8, step: 0.05 },
+                  "16": { key: "±16%", label: "±16%", min: -16, max: 16, step: 0.05 },
+                  "±16%": { key: "±16%", label: "±16%", min: -16, max: 16, step: 0.05 },
+                  "50": { key: "±50%", label: "±50%", min: -50, max: 50, step: 0.1 },
+                  "±50%": { key: "±50%", label: "±50%", min: -50, max: 50, step: 0.1 },
+                  "100": { key: "WIDE", label: "WIDE", min: -100, max: 100, step: 0.1 },
+                  "±100%": { key: "WIDE", label: "WIDE", min: -100, max: 100, step: 0.1 },
+                  "WIDE": { key: "WIDE", label: "WIDE", min: -100, max: 100, step: 0.1 },
+                };
+                if (t.pitchRange !== undefined) {
+                  const rawRange = String(t.pitchRange ?? "WIDE").trim();
+                  const rangeCfg =
+                    pitchRangeTable[rawRange.toUpperCase()] ||
+                    pitchRangeTable[rawRange] ||
+                    pitchRangeTable.WIDE;
+                  const pitchRangeBtn = getEl(`t-pitch-range-${i}`);
+                  if (pitchRangeBtn) {
+                    if (pitchRangeBtn.textContent !== rangeCfg.label) {
+                      pitchRangeBtn.textContent = rangeCfg.label;
+                    }
+                    pitchRangeBtn.dataset.pitchRange = rangeCfg.key;
+                  }
+                  const pitchSlider = getEl(`t-pitch-sl-${i}`);
+                  if (pitchSlider) {
+                    pitchSlider.min = String(rangeCfg.min);
+                    pitchSlider.max = String(rangeCfg.max);
+                    pitchSlider.step = String(rangeCfg.step);
                   }
                 }
                 const baseBpmNumber = readPositiveBpm(t.baseBpm);
@@ -10503,7 +10550,9 @@ if (RECEIVER_BRANCH?.gui && (
                   syncAllChk.checked = Boolean(t.syncAll);
                 }
                 const syncButtons = Array.isArray(t.syncButtons) ? t.syncButtons : [];
-                for (let targetIndex = 0; targetIndex < 4; targetIndex++) {
+                const trackCount =
+                  Array.isArray(s.tracks) && s.tracks.length > 0 ? s.tracks.length : 4;
+                for (let targetIndex = 0; targetIndex < trackCount; targetIndex++) {
                   if (targetIndex === i) continue;
                   const btn = getEl(`t-bpm-sync-${i}-to-${targetIndex}`);
                   if (btn) {
