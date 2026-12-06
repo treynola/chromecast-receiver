@@ -3888,6 +3888,112 @@ select option {
   height: 128px;
   cursor: ew-resize;
   touch-action: none;
+  outline: none;
+}
+
+.sampler-waveform-canvas.is-editing,
+.sampler-waveform-canvas:focus-visible {
+  border-color: #ff3b30;
+  box-shadow: 0 0 0 1px rgba(255, 59, 48, 0.7);
+}
+
+.sample-editor-asset-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.sample-editor-asset-meta strong {
+  color: var(--gold);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 220px;
+}
+
+.sample-editor-duration-pill,
+.sample-editor-loop-len-pill {
+  font-size: 10.5px;
+  font-family: monospace;
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(250, 215, 142, 0.35);
+  background: rgba(0, 0, 0, 0.4);
+  color: rgba(250, 215, 142, 0.92);
+}
+
+.sample-editor-loop-len-pill:empty {
+  display: none;
+}
+
+.sample-editor-dialog .sample-editor-loop-controls {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.sample-editor-transport {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.sample-editor-transport-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 5px;
+  border: 1px solid var(--gold);
+  background: rgba(0, 0, 0, 0.55);
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.sample-editor-transport-btn:hover:not(:disabled) {
+  background: rgba(0, 128, 0, 0.35);
+}
+
+.sample-editor-transport-btn.playing,
+.sample-editor-transport-btn.active {
+  background: var(--green);
+  border-color: var(--gold);
+  color: var(--gold);
+  box-shadow: 0 0 8px rgba(0, 200, 83, 0.35);
+}
+
+.sample-editor-transport-btn.paused {
+  background: rgba(250, 215, 142, 0.22);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.sample-editor-transport-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.sample-editor-secondary-bar {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.sample-editor-dialog .sample-editor-actions {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
 }
 
 .sampler-envelope-canvas {
@@ -5383,8 +5489,8 @@ select option {
   background-color: currentColor !important;
   vertical-align: middle;
   color: var(--gold) !important;
-  -webkit-mask-image: url("../icons/scissors.svg?v=13.9.509-d92d01bee55c") !important;
-  mask-image: url("../icons/scissors.svg?v=13.9.509-d92d01bee55c") !important;
+  -webkit-mask-image: url("../icons/scissors.svg?v=13.9.509-b3ac4351ef04") !important;
+  mask-image: url("../icons/scissors.svg?v=13.9.509-b3ac4351ef04") !important;
   -webkit-mask-position: center !important;
   mask-position: center !important;
   -webkit-mask-repeat: no-repeat !important;
