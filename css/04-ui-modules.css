@@ -5489,8 +5489,8 @@ select option {
   background-color: currentColor !important;
   vertical-align: middle;
   color: var(--gold) !important;
-  -webkit-mask-image: url("../icons/scissors.svg?v=13.9.509-531b188bf5db") !important;
-  mask-image: url("../icons/scissors.svg?v=13.9.509-531b188bf5db") !important;
+  -webkit-mask-image: url("../icons/scissors.svg?v=13.9.509-2f56b122e476") !important;
+  mask-image: url("../icons/scissors.svg?v=13.9.509-2f56b122e476") !important;
   -webkit-mask-position: center !important;
   mask-position: center !important;
   -webkit-mask-repeat: no-repeat !important;
@@ -8275,11 +8275,21 @@ body.pure-screen-mirror-mode #audio-unlock-overlay {
   outline: none;
 }
 
+/* Dual-surface viewport framing: keep both 16:9 Trackpad and Mousepad panels
+   simultaneously visible inside .dialog-content on launch and activation. */
+.has-theremin-parameters .theremin-surfaces-stack.is-dual-view .theremin-pad-frame {
+  max-height: clamp(124px, 24vh, 206px);
+  width: auto;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
 .theremin-pad-frame.is-engaged:not(.is-wrong-device) {
   cursor: crosshair;
 }
 
-.theremin-pad-frame[data-pad="trackpad"].is-engaged.is-touch-tracking:not(.is-wrong-device) {
+.theremin-pad-frame[data-pad="trackpad"].is-engaged.is-touch-tracking:not(.is-wrong-device),
+.theremin-pad-frame[data-pad="mouse"].is-engaged.is-hid-tracking:not(.is-wrong-device) {
   cursor: none;
 }
 
@@ -8501,4 +8511,76 @@ body.theremin-trackpad-active .master-section,
 body.theremin-trackpad-active .bottom-dock {
   pointer-events: none !important;
   user-select: none !important;
+}
+
+/* 3-Tier UI Layer Stack (Tier 3: Theremin > Tier 2: Dialog Parameters > Tier 1: Full App Base GUI) */
+.effect-params-dialog.is-theremin-active,
+.audition-params-dialog.is-theremin-active {
+  z-index: 2400 !important;
+}
+
+/* Tier 1 (Base GUI) Reinstated:
+   Double-pressing outside open dialogs drops Tier 3/2 cleanly behind #studio-root
+   (lifting #studio-root's transform stacking context above all body-mounted dialogs/modals)
+   and makes all open dialogs non-blocking ghosts so Play/Pause/Tone/EQ/Master work immediately. */
+body.is-lower-gui-front #studio-root {
+  z-index: 50000 !important;
+}
+
+body.is-lower-gui-front .tracks-container,
+body.is-lower-gui-front .track-column,
+body.is-lower-gui-front .master-section,
+body.is-lower-gui-front .bottom-dock {
+  pointer-events: auto !important;
+}
+
+body.is-lower-gui-front dialog[open],
+body.is-lower-gui-front .modal {
+  z-index: 1 !important;
+  pointer-events: none !important;
+  opacity: 0.16 !important;
+}
+
+body.is-lower-gui-front dialog[open]:modal::backdrop {
+  pointer-events: none !important;
+  display: none !important;
+}
+
+body.is-lower-gui-front .header,
+body.is-lower-gui-front .master-column,
+body.is-lower-gui-front .track > :not(dialog),
+body.is-lower-gui-front .track-column > :not(dialog) {
+  position: relative;
+  z-index: 5000 !important;
+  pointer-events: auto !important;
+}
+
+.mxs-dialog-layer-pill {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+  background: rgba(250, 215, 142, 0.14);
+  color: var(--gold);
+  font-family: "Courier New", Courier, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  white-space: nowrap;
+  z-index: 60000;
+  pointer-events: auto !important;
+}
+
+.mxs-dialog-layer-pill:hover {
+  border-color: var(--green);
+  color: var(--green);
+  background: rgba(0, 180, 90, 0.18);
+}
+
+body.is-lower-gui-front .mxs-dialog-layer-pill:not([hidden]) {
+  display: inline-flex;
 }
