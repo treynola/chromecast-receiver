@@ -3122,18 +3122,29 @@ select option {
 
 .effect-dialog-title-viewport[data-action="resume-audition-browse"] {
   cursor: pointer;
+  border: none;
+  outline: none;
   border-radius: 4px;
   padding: 1px 4px;
-  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+  background: transparent;
+  box-shadow: none;
 }
 
-.effect-dialog-title-viewport[data-action="resume-audition-browse"]:hover {
-  background: rgba(99, 230, 190, 0.08);
+.effect-dialog-title-viewport[data-action="resume-audition-browse"]:hover,
+.effect-dialog-title-viewport[data-action="resume-audition-browse"]:focus,
+.effect-dialog-title-viewport[data-action="resume-audition-browse"]:focus-visible {
+  background: transparent;
+  box-shadow: none;
+  border: none;
+  outline: none;
 }
 
-.effect-params-dialog.is-audition-keyboard-active .effect-dialog-title-viewport[data-action="resume-audition-browse"] {
-  background: rgba(99, 230, 190, 0.12);
-  box-shadow: inset 0 -1px 0 rgba(99, 230, 190, 0.55);
+.effect-params-dialog.is-audition-keyboard-active .effect-dialog-title-viewport[data-action="resume-audition-browse"],
+.audition-params-dialog.is-audition-keyboard-active .effect-dialog-title-viewport[data-action="resume-audition-browse"] {
+  background: transparent;
+  box-shadow: none;
+  border: none;
+  outline: none;
 }
 
 .effect-dialog-title-text {
@@ -3731,6 +3742,11 @@ select option {
   line-height: 18px;
   color: var(--green);
   text-transform: uppercase;
+}
+
+.effect-params-dialog.is-audition-keyboard-active .dialog-header .dialog-title-bottom,
+.audition-params-dialog.is-audition-keyboard-active .dialog-header .dialog-title-bottom {
+  color: var(--gold);
 }
 
 .effect-params-dialog .dialog-header .dialog-title-bottom--effect,
@@ -5489,8 +5505,8 @@ select option {
   background-color: currentColor !important;
   vertical-align: middle;
   color: var(--gold) !important;
-  -webkit-mask-image: url("../icons/scissors.svg?v=13.9.509-2f56b122e476") !important;
-  mask-image: url("../icons/scissors.svg?v=13.9.509-2f56b122e476") !important;
+  -webkit-mask-image: url("../icons/scissors.svg?v=13.9.509-ae2ab14e4fbd") !important;
+  mask-image: url("../icons/scissors.svg?v=13.9.509-ae2ab14e4fbd") !important;
   -webkit-mask-position: center !important;
   mask-position: center !important;
   -webkit-mask-repeat: no-repeat !important;
