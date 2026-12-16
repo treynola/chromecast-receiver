@@ -8179,12 +8179,14 @@ if (RECEIVER_BRANCH?.gui && (
           }
           if (pendingGuiPaintHandle !== null || typeof window.requestAnimationFrame !== "function") return;
           window.requestAnimationFrame(() => {
+            const firstFrameAtMonotonicMs = getLfoVisualNow();
             const proofRevision = pendingGuiPaintRevision;
             const proofSubmittedAtMs = pendingGuiPaintSubmittedAtMs;
             pendingGuiPaintHandle = window.requestAnimationFrame(() => {
               pendingGuiPaintHandle = null;
               sendGuiChannelTelemetry("gui_paint_opportunity", { guiRevision: proofRevision,
-                submittedAtMonotonicMs: proofSubmittedAtMs,
+                submittedAtMonotonicMs: proofSubmittedAtMs, firstFrameAtMonotonicMs,
+                secondFrameAtMonotonicMs: getLfoVisualNow(),
                 evidenceStage: "two_animation_frames_after_dom_submission", physicalPaintVerified: false,
                 elapsedMs: getLfoVisualNow() - proofSubmittedAtMs, presentation: getPresentedSourceAudioTime() });
               if (pendingGuiPaintRevision > proofRevision) scheduleGuiPaintOpportunity(pendingGuiPaintRevision, pendingGuiPaintSubmittedAtMs);
@@ -9058,7 +9060,10 @@ if (RECEIVER_BRANCH?.gui && (
             const sourceFrame = Number(span.sourceFrameStart) + ratio * (Number(span.sourceFrameEnd) - Number(span.sourceFrameStart));
             const audioSec = sourceFrameToAudioTime(sourceClock, sourceFrame);
             if (audioSec === null) return cacheResult(null);
-            return cacheResult({ audioSec, sourceFrame, route, uncertaintyMs: (Number(span.uncertaintyFrames) || 0) * 1000 / span.sourceRate,
+            return cacheResult({ audioSec, sourceFrame, route, mediaFrame, sessionId: span.sessionId,
+              streamGeneration: route === "native" ? String(nativePresentationGeneration) : null,
+              nativeAttemptId: route === "native" ? nativeStartupAttemptId : null,
+              uncertaintyMs: (Number(span.uncertaintyFrames) || 0) * 1000 / span.sourceRate,
               uncertaintyBasis: "source_frame_mapping_only", acousticOffsetMs: null, mediaClockResolutionMs: null,
               ...mediaEstimate,
               playbackEpoch: lastPlaybackEpoch, playbackRevision: lastPlaybackRevision });

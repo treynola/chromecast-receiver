@@ -620,7 +620,12 @@
               if (!value) return;
               const pending = value.dataset.castInteractionState === "pending";
               const isFocused = typeof document !== "undefined" && document.activeElement === value;
-              if (!pending && !isFocused) {
+              // Range focus alone is not an edit: authoritative state must keep
+              // its thumb aligned with the displayed value. Preserve focused
+              // text/select edits, and preserve every control while its local
+              // interaction is still awaiting an authoritative result.
+              const preserveLocalEdit = pending || (isFocused && control.type !== "range");
+              if (!preserveLocalEdit) {
                 if (control.type === "checkbox") value.checked = Boolean(control.checked);
                 else value.value = control.value === null || control.value === undefined
                   ? ""
