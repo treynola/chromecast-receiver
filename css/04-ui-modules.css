@@ -7522,6 +7522,41 @@ dialog.input-prompt-dialog {
   background-color: var(--red);
 }
 
+/* Keep the native transport outside the scrolling meter and effect controls.
+   A fixed open height prevents changing peak text from moving a click target. */
+#native-mix-dialog {
+  width: 448px;
+  height: min(680px, 85vh);
+}
+#native-mix-dialog > .dialog-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding-top: 8px;
+}
+#native-mix-transport {
+  flex: none;
+  padding: 12px 20px 0;
+}
+#native-mix-transport .dialog-header-row { gap: 8px; }
+#native-mix-transport button {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-inline: 4px;
+  white-space: nowrap;
+}
+#native-mix-transport button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+#native-mix-transport #native-mix-seek { width: 100%; }
+#native-mix-state {
+  flex: none;
+  color: var(--gold);
+  padding: 4px 20px;
+}
+#native-mix-time, #native-mix-status { font-variant-numeric: tabular-nums; }
+#native-mix-status { min-height: 3.6em; }
+
 /* --- VERTICAL SLOT TABS SIDEBAR --- */
 .vertical-slot-tabs {
   position: absolute;
