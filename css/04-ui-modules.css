@@ -7537,14 +7537,25 @@ dialog.input-prompt-dialog {
   flex: none;
   padding: 12px 20px 0;
 }
-#native-mix-transport .dialog-header-row { gap: 8px; }
-#native-mix-transport button {
+#native-mix-transport .dialog-header-row, #native-mix-dialog .native-deck { gap: 8px; }
+#native-mix-transport button,
+#native-mix-dialog .native-deck button {
   flex: 1 1 0;
   min-width: 0;
+  min-height: 44px;
   padding-inline: 4px;
   white-space: nowrap;
+  touch-action: manipulation;
+  user-select: none;
+  transition: none;
 }
-#native-mix-transport button:focus-visible {
+#native-mix-transport button:active,
+#native-mix-dialog .native-deck button:active {
+  filter: brightness(1.35);
+  box-shadow: inset 0 0 0 2px var(--gold);
+}
+#native-mix-transport button:focus-visible,
+#native-mix-dialog .native-deck button:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 2px;
 }
