@@ -1393,6 +1393,23 @@ select option {
   margin: 0;
 }
 
+.effect-control-group .effect-time-ms {
+  width: 6ch;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px dotted currentColor;
+  background: transparent;
+  color: var(--green);
+  font: bold 11px monospace;
+  text-align: center;
+  appearance: textfield;
+}
+
+.effect-time-ms::-webkit-inner-spin-button,
+.effect-time-ms::-webkit-outer-spin-button {
+  appearance: none;
+}
+
 .effect-control-group .effect-param-value {
   width: 100%;
   text-align: center;
@@ -3240,6 +3257,21 @@ select option {
   position: static;
 }
 
+/* Reserve the close button's width on both sides of the category. */
+.effect-params-dialog .effect-dialog-close-row,
+.audition-params-dialog .effect-dialog-close-row {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) 18px;
+}
+
+.effect-params-dialog .effect-dialog-close-row .dialog-effect-type,
+.audition-params-dialog .effect-dialog-close-row .dialog-effect-type {
+  grid-column: 2;
+  padding-inline: 4px;
+  text-align: center;
+  text-transform: none;
+}
+
 .dialog-track-switcher {
   display: flex;
   align-items: center;
@@ -3810,6 +3842,11 @@ select option {
   font-size: 13px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+}
+
+.effect-params-dialog .dialog-header .effect-dialog-title-text,
+.audition-params-dialog .dialog-header .effect-dialog-title-text {
+  text-transform: none;
 }
 
 .effect-params-dialog .dialog-header-title,

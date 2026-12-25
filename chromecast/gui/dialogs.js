@@ -2,6 +2,7 @@
 (function () {
   "use strict";
   const createStudioDialogs = function ({ document, getEl, getEffectOptions,
+    effectDisplayLabel = (option) => option === "none" ? "None" : option,
     formatMirroredParameterDisplay, readMirroredDisplayDescriptor, writeMirroredDisplayDescriptor }) {
     let disposed = false;
     let generation = 0;
@@ -992,7 +993,7 @@
               const controlOptions = control.optionCatalogRef === "effectOptions"
                 ? getEffectOptions().map((option) => ({
                     value: option,
-                    label: option === "none" ? "None" : option,
+                    label: effectDisplayLabel(option),
                     selected: String(option) === String(control.value ?? "none"),
                     disabled: false,
                   }))

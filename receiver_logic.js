@@ -7683,6 +7683,7 @@ if (RECEIVER_BRANCH?.gui && (
         }
 
         let effectOptionsCatalog = ["none"];
+        let pairedDspOptions = new Set();
         function effectOptionsSignature(options) {
           const serialized = JSON.stringify(options);
           let hash = 0x811c9dc5;
@@ -7694,11 +7695,28 @@ if (RECEIVER_BRANCH?.gui && (
         let effectOptionsCatalogSignature = effectOptionsSignature(effectOptionsCatalog);
         const effectOptionsArrayCache = new WeakMap();
 
+        // Cast catalog keys are also used for selection and signature checks.
+        // Clean only the rendered text, as in Studio's effectDisplayLabel.
+        function effectDisplayLabel(value) {
+          if (value === "none") return "None";
+          return (String(value) + (pairedDspOptions.has(value) ? " (DSP)" : ""))
+            .replace(/\s*\(Software Approximation\)/gi, "")
+            .replace(/\b(?:QA|Software|Standard)\b/gi, "")
+            .replace(/^Distortion: Boss DS-1 Distortion$/, "Distortion: Boss DS-1 (Alt)")
+            .replace(/^(Distortion:\s*Boss DS-1) Distortion\b/i, "$1")
+            .replace(/^Power Amp: Marshall JCM900 (50|100)W$/, "$& (Resonance)")
+            .replace(/\(\s*\)/g, "")
+            .replace(/\s*:\s*$/, "")
+            .replace(/\s*:\s*/g, ": ")
+            .replace(/\s+/g, " ")
+            .trim();
+        }
+
         function createEffectOption(value) {
           const normalized = String(value);
           const item = document.createElement("option");
           item.value = normalized;
-          item.textContent = normalized === "none" ? "None" : normalized;
+          item.textContent = effectDisplayLabel(normalized);
           return item;
         }
 
@@ -7728,6 +7746,9 @@ if (RECEIVER_BRANCH?.gui && (
           }
           if (Array.isArray(options) && signature !== effectOptionsCatalogSignature) {
             effectOptionsCatalog = normalized;
+            const suffix = " : Standard QA";
+            pairedDspOptions = new Set(normalized.filter((key) => key.endsWith(suffix))
+              .map((key) => key.slice(0, -suffix.length)));
             effectOptionsCatalogSignature = signature;
           }
           return signature;
@@ -7813,7 +7834,7 @@ if (RECEIVER_BRANCH?.gui && (
         };
         const studioDialogs = (!RECEIVER_BRANCH || RECEIVER_BRANCH.gui) && window.MXSCreateStudioDialogs
           ? window.MXSCreateStudioDialogs({
-              document, getEl, getEffectOptions: () => effectOptionsCatalog,
+              document, getEl, getEffectOptions: () => effectOptionsCatalog, effectDisplayLabel,
               formatMirroredParameterDisplay, readMirroredDisplayDescriptor, writeMirroredDisplayDescriptor,
             }) : null;
         const studioGuiActions = (!RECEIVER_BRANCH || RECEIVER_BRANCH.gui) && window.MXSCreateStudioGuiActions
