@@ -8790,6 +8790,11 @@ body.pure-screen-mirror-mode #audio-unlock-overlay {
   box-shadow: 0 0 0 1.5px #74c0fc;
 }
 
+.theremin-pad-frame.is-frozen {
+  border: 1.5px dashed rgba(250, 215, 142, 0.85);
+  box-shadow: inset 0 0 0 1px rgba(116, 192, 252, 0.4), 0 0 0 1px rgba(250, 215, 142, 0.35);
+}
+
 .theremin-pad-canvas {
   display: block;
   width: 100%;
@@ -8997,6 +9002,12 @@ body.pure-screen-mirror-mode #audio-unlock-overlay {
   border-color: var(--mint, #63e6be);
   color: var(--mint, #63e6be);
   background: rgba(99, 230, 190, 0.14);
+}
+
+.theremin-status-pill.is-frozen {
+  border-color: rgba(250, 215, 142, 0.85);
+  color: var(--gold, #fad78e);
+  background: rgba(116, 192, 252, 0.16);
 }
 
 .theremin-status-pill--dual[hidden] {
