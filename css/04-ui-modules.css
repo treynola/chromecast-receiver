@@ -6918,6 +6918,25 @@ body.receiver-mode .unlock-button:focus {
 
 /* --- Phase 2: Component CSS Classes --- */
 
+#qa-telemetry-global-status:not([hidden]) {
+  position: fixed;
+  right: 10px;
+  bottom: 10px;
+  z-index: 1900;
+  max-width: min(48vw, 290px);
+  padding: 5px 8px;
+  border: 1px solid var(--green);
+  border-radius: 4px;
+  background: rgba(12, 16, 14, 0.92);
+  color: var(--green);
+  font: 600 10px/1.25 monospace;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+#qa-telemetry-global-status[data-state="error"] { border-color: var(--red); color: var(--red); }
+#qa-telemetry-global-status[data-state="warning"],
+#qa-telemetry-global-status[data-state="off"] { border-color: var(--gold); color: var(--gold); }
+
 /* Toast Notification (RecordingUI.js L266) */
 .toast-notification {
   position: fixed;
